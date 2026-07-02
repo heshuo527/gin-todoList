@@ -3,24 +3,30 @@ import { Button } from 'antd'
 import './App.css'
 import { http } from './request'
 
-
-interface DataProps {
+// 待办事项类型
+interface Todo {
   id: number
   title: string
   status: boolean
 }
 
+// API 响应类型
+interface ApiResponse {
+  message: string
+  data: Todo[]
+}
+
 function App() {
-  const [count, setCount] = useState<{data: DataProps}>([])
+  const [todos, setTodos] = useState<Todo[]>([])
 
   const handleGet = async () => {
     console.log('查询');
     try {
-      const res = await http.get('http://localhost:8080/api/v1/todos', {})
+      const res = await http.get<ApiResponse>('http://localhost:8080/api/v1/todos')
       console.log("🚀 ~ handleGet ~ data:", res)
-      setCount([count, ...res.data])
+      setTodos(res.data)
     } catch (error) {
-      
+      console.error('查询失败:', error)
     }
   }
 
@@ -73,12 +79,13 @@ function App() {
         删除
       </Button>
       {
-        count?.map(({id, title, status}) => {
-          return <>
+        todos?.map((todo: Todo) => {
+          const { id, title, status } = todo
+          return <div key={id}>
           <div>{id}</div>
-          <div style={{color: `${status ? 'red' : 'blue'}`}}>{title}</div>
+          <div style={{color: status ? 'red' : 'blue'}}>{title}</div>
           <div>{status ? "是" : "否"}</div>
-          </>
+          </div>
         })
       }
     </>
