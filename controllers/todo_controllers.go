@@ -30,7 +30,7 @@ func CreateTodo(c *gin.Context) {
 }
 
 // 获取列表
-func GetTodo(c *gin.Context) {
+func GetTodos(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"message": "获取成功", "data": modules.TodoList,
 	})

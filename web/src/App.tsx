@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button } from 'antd'
 import './App.css'
 import { http } from './request'
@@ -18,6 +18,12 @@ interface ApiResponse {
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>([])
+
+  useEffect(() => {
+    (async () => {
+      await handleGet()
+    })()
+  }, [])
 
   const handleGet = async () => {
     console.log('查询');
@@ -46,7 +52,7 @@ function App() {
 
   const handleUpdate = async () => {
     try {
-      await http.put(`http://localhost:8080/api/v1/todos/${3}`, {title: "111呱呱呱",status: true})
+      await http.put(`http://localhost:8080/api/v1/todos/${1}`, {title: "111呱呱呱",status: true})
       await handleGet()
     } catch (error) {
       
